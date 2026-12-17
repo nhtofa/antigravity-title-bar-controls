@@ -1,33 +1,37 @@
 'use strict';
-const vscode = require('vscode');
 
-// These commands already exist in Antigravity. Only the icon changes with pane visibility.
-exports.activate = function (context) {
-  // Antigravity evaluates the view and container conditions when the menu changes.
-  // The open command goes through Codex, while hiding only changes pane visibility.
-  const codexActions = {
+const vscode = require('vscode');
+const manifest = require('./package.json');
+
+// Never forward arguments from command URIs, keybindings or other extensions.
+function activate(context) {
+  const antigravity = manifest.name === 'combined-controls';
+  const actions = {
     codexOpen: 'chatgpt.openSidebar',
     codexHideSecondary: 'workbench.action.closeAuxiliaryBar',
     codexHidePrimary: 'workbench.action.closeSidebar',
-    codexHidePanel: 'workbench.action.closePanel'
+    codexHidePanel: 'workbench.action.closePanel',
+    search: antigravity ? 'workbench.action.quickOpenWithModes' : 'workbench.action.quickOpen',
+    layoutSettings: 'workbench.action.openSettings'
   };
-  for (const [name, command] of Object.entries(codexActions)) {
-    context.subscriptions.push(vscode.commands.registerCommand(
-      'combinedControls.' + name, () => vscode.commands.executeCommand(command)
-    ));
-  }
-
-  const actions = {
+  const panes = {
     sidebar: 'workbench.action.toggleSidebarVisibility',
     panel: 'workbench.action.togglePanel',
-    agent: 'antigravity.openAgent'
+    agent: antigravity ? 'antigravity.openAgent' : 'workbench.action.toggleAuxiliaryBar'
   };
-  for (const [control, command] of Object.entries(actions)) {
-    for (const state of ['Show', 'Hide']) {
-      context.subscriptions.push(vscode.commands.registerCommand(
-        'combinedControls.' + control + state, () => vscode.commands.executeCommand(command)
-      ));
-    }
+  for (const [pane, command] of Object.entries(panes)) {
+    actions[pane + 'Show'] = command;
+    actions[pane + 'Hide'] = command;
   }
-  return require('./setup').register(context);
-};
+  if (!antigravity) actions.settings = 'workbench.action.openSettings';
+
+  for (const [name, command] of Object.entries(actions)) {
+    const args = name === 'layoutSettings' ? ['@id:workbench.editor.editorActionsLocation'] : [];
+    context.subscriptions.push(vscode.commands.registerCommand(
+      'combinedControls.' + name,
+      () => vscode.commands.executeCommand(command, ...args)
+    ));
+  }
+}
+
+module.exports = { activate };

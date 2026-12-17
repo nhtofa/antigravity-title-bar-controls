@@ -1,0 +1,9 @@
+Title Bar Controls
+Copyright (c) 2026 nhtofa. All rights reserved.
+
+The Codex name and OpenAI Blossom marks belong to OpenAI. The two original
+Blossom icons identify the Codex action in the editor. They are excluded
+from the project copyright notice above. See https://openai.com/brand/.
+
+Antigravity and Visual Studio Code belong to their respective owners.
+This independent extension is not endorsed by OpenAI, Google or Microsoft.

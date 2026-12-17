@@ -1,19 +1,80 @@
-# Antigravity Title Bar Controls 1.2.0
+<p align="center">
+  <img src="docs/overview.png" width="100%" alt="Title Bar Controls illustration showing the Codex toggle beside layout, pane, search and settings buttons">
+</p>
 
-This local extension is for Antigravity IDE on Windows. It targets the 1.107 workbench used by Antigravity IDE 2.10.0. It requires the official OpenAI Codex extension (openai.chatgpt). If the IDE cannot resolve that dependency automatically, install Codex first. No OpenAI executable, credentials or personal configuration are included.
+<p align="center">
+  <a href="https://github.com/nhtofa/antigravity-title-bar-controls/releases/latest"><strong>↓ Download installers</strong></a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#controls">Controls</a> &nbsp;·&nbsp;
+  <a href="#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
+  <a href="SECURITY.md">Security</a>
+</p>
 
-## Install
+# Title Bar Controls
 
-1. In Extensions, use the three-dot menu and choose **Install from VSIX…**. Select **combined-controls-1.2.0.vsix**.
-2. Let the extension activate. If it reports that the old open-only button was hidden, fully quit all Antigravity IDE windows and reopen the IDE once. A window reload may keep the old toolbar cached.
-3. Open a file. Click the Codex logo to open Codex and again to hide it. Open the secondary sidebar to see the native Codex icon at the top. Both states of the title button use the same Codex artwork.
+Keep Codex within reach while you edit. Click the title-bar icon to open Codex, then click it again to hide the pane and reclaim your editor space. The icon stays the same in both states. Its tooltip tells you what the next click will do.
 
-## Layout and recovery
+**Already looking at Explorer or another sidebar?** The button opens Codex. It only hides a pane when the Codex view is visible in its own active container.
 
-The extension provides defaults for editor actions in the title bar and secondary sidebar icons at the top. It leaves your explicit settings in place unless you accept the prompt or run **Antigravity Controls: Apply Codex Layout** from the Command Palette. Workspace settings take priority. A manually unpinned Codex view can be re-enabled by right-clicking the secondary sidebar tab strip.
+<a id="install"></a>
+## 📦 Choose your installer
 
-Antigravity has no public setting to hide only the native open-only button. On first use, the extension adds only chatgpt.openSidebar to the EditorTitle hidden list in the current local profile's menu.hiddenCommands preference using the bundled Node SQLite API. It saves a copy of that preference under this extension's global storage before making a change. It leaves unrelated hidden items alone. If the storage format is unsupported, use the title-bar context menu to hide the original Open Codex Sidebar button. The OpenAI extension and IDE installation files remain unchanged.
+| Desktop editor | Download v1.3.0 | What changes |
+| --- | --- | --- |
+| **Antigravity IDE** · workbench 1.107+ | [Antigravity VSIX](https://github.com/nhtofa/antigravity-title-bar-controls/releases/download/v1.3.0/antigravity-title-bar-controls-1.3.0.vsix) | Places editor actions in the title bar and shows secondary sidebar icons at the top. |
+| **Visual Studio Code** · 1.106+ | [VS Code VSIX](https://github.com/nhtofa/antigravity-title-bar-controls/releases/download/v1.3.0/vscode-title-bar-controls-1.3.0.vsix) | Places editor actions in the title bar and uses VS Code’s own secondary sidebar, search and settings commands. |
 
-Before uninstalling, run **Antigravity Controls: Restore Before Uninstall**. This restores changes owned by this version while preserving other toolbar choices. Then uninstall and fully restart Antigravity IDE. A button hidden before installation remains hidden unless you re-enable it through the title-bar context menu. Run **Apply Codex Layout** to use the extension again after a restore.
+1. **Install the official Codex extension** (`openai.chatgpt`) in your editor. Sign in through Codex if prompted.
+2. **Select the VSIX for your editor.** Open Extensions with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>, select **⋯ → Install from VSIX…**, and choose the downloaded file.
+3. **Open a file.** Look for the Codex icon beside the gear in the title bar. Hover to confirm **Show Codex Sidebar**, then click it.
 
-The title controls require an active editor. Antigravity can move excess actions into the overflow menu in narrow windows. The secondary sidebar icon is supplied by Codex itself. An updated Antigravity or Codex build may change the available commands or view IDs.
+> [!TIP]
+> **Two icons in the title bar?** Hover over each one. Right-click **Open Codex Sidebar** and hide that original shortcut. Keep **Show Codex Sidebar** or **Hide Codex Sidebar**. The separate Codex icon inside the secondary sidebar belongs there. This one-time choice stays in your editor profile.
+
+<a id="controls"></a>
+## 🎛️ The toolbar, left to right
+
+| Control | What happens when you click |
+| --- | --- |
+| ▦ &nbsp; Layout | Opens the editor’s layout picker. |
+| ◧ &nbsp; Primary sidebar | Shows or hides the primary sidebar, usually Explorer. |
+| ⊟ &nbsp; Bottom panel | Toggles the panel with Terminal, Output and Problems. |
+| ◨ &nbsp; Right pane | Toggles the Agent panel in Antigravity or the secondary sidebar in VS Code. |
+| ↗ &nbsp; Quick Open | Opens file search. |
+| ⚙ &nbsp; Settings | Opens the editor’s settings menu or settings page. |
+| ◎ &nbsp; Codex | Opens Codex or hides its current pane. |
+
+<a id="troubleshooting"></a>
+## 🛠️ Troubleshooting
+
+<details>
+<summary><strong>The toolbar is missing or some actions are under ⋯</strong></summary>
+
+Open a file first. The toolbar follows the active editor. A narrow window or a file type with many editor actions can put buttons in the overflow menu. Widen the window or right-click the toolbar to restore hidden actions.
+
+Run **Title Bar Controls: Show Layout Setting** in the Command Palette and check that **Editor Actions Location** is set to **Title Bar**. Explicit user or workspace settings override the extension defaults.
+</details>
+
+<details>
+<summary><strong>Codex is missing from the secondary sidebar</strong></summary>
+
+In Antigravity, set **Auxiliary Activity Bar Location** to **Top**. Open the secondary sidebar and right-click the tab strip to check whether Codex is pinned. If you moved Codex into a custom view group, move it back to its original container for click-to-hide support.
+</details>
+
+<details>
+<summary><strong>Upgrading from 1.2 or uninstalling</strong></summary>
+
+Version 1.3 respects existing hidden buttons. To undo changes that v1.2 made on your behalf, run **Antigravity Controls: Restore Before Uninstall** while v1.2 is still installed. If you already upgraded, use the toolbar context menu to re-enable **Open Codex Sidebar**.
+
+Disable or remove this extension to drop its layout defaults. Any settings or toolbar selections you made yourself stay in place.
+</details>
+
+## 🔒 What runs locally
+
+The extension registers a fixed set of editor commands. It does not read your project files, inspect conversations, store credentials, edit the profile database or make network requests. The official Codex extension operates separately and handles sign-in and AI requests.
+
+[Security review](docs/security-review.md) · [Report a vulnerability](SECURITY.md) · [Build and test](docs/development.md) · [Release notes](CHANGELOG.md)
+
+---
+
+Independent project by [@nhtofa](https://github.com/nhtofa). The toolbar illustration shows the intended layout. OpenAI owns the Codex name and Blossom logo. This extension is unaffiliated with OpenAI, Google and Microsoft. See [notices](LICENSE.txt).

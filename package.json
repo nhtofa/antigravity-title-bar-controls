@@ -2,11 +2,11 @@
   "name": "combined-controls",
   "displayName": "Antigravity Title Bar Controls",
   "publisher": "local-tools",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "engines": {
     "vscode": "^1.107.0"
   },
-  "description": "Show Codex in the secondary sidebar and title bar. Click the title icon to open or hide Codex alongside the standard Antigravity controls.",
+  "description": "Open or hide Codex from the title bar and keep the original layout, search and settings controls in Antigravity IDE.",
   "main": "./extension.js",
   "extensionKind": [
     "ui"
@@ -56,7 +56,7 @@
         "icon": "$(layout-sidebar-right-off)"
       },
       {
-        "command": "workbench.action.quickOpenWithModes",
+        "command": "combinedControls.search",
         "title": "Quick Open",
         "icon": "$(search)"
       },
@@ -67,7 +67,7 @@
       },
       {
         "command": "combinedControls.codexOpen",
-        "title": "Open Codex Sidebar",
+        "title": "Show Codex Sidebar",
         "icon": {
           "light": "resources/blossom-black.svg",
           "dark": "resources/blossom-white.svg"
@@ -98,14 +98,8 @@
         }
       },
       {
-        "category": "Antigravity Controls",
-        "title": "Apply Codex Layout",
-        "command": "combinedControls.apply"
-      },
-      {
-        "category": "Antigravity Controls",
-        "title": "Restore Before Uninstall",
-        "command": "combinedControls.restore"
+        "command": "combinedControls.layoutSettings",
+        "title": "Title Bar Controls: Show Layout Setting"
       }
     ],
     "menus": {
@@ -146,7 +140,7 @@
           "when": "config.workbench.editor.editorActionsLocation == titleBar && !auxiliaryBarVisible"
         },
         {
-          "command": "workbench.action.quickOpenWithModes",
+          "command": "combinedControls.search",
           "group": "navigation@-102",
           "when": "config.workbench.editor.editorActionsLocation == titleBar"
         },
@@ -158,22 +152,22 @@
         {
           "command": "combinedControls.codexOpen",
           "group": "navigation@-100",
-          "when": "combinedControls.useToggle && (!((view.chatgpt.sidebarView.visible && activeAuxiliary == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeAuxiliary == workbench.view.extension.codexSecondaryViewContainer)) && !((view.chatgpt.sidebarView.visible && activeViewlet == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeViewlet == workbench.view.extension.codexSecondaryViewContainer)) && !((view.chatgpt.sidebarView.visible && activePanel == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activePanel == workbench.view.extension.codexSecondaryViewContainer)))"
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && (!((view.chatgpt.sidebarView.visible && activeAuxiliary == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeAuxiliary == workbench.view.extension.codexSecondaryViewContainer)) && !((view.chatgpt.sidebarView.visible && activeViewlet == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeViewlet == workbench.view.extension.codexSecondaryViewContainer)) && !((view.chatgpt.sidebarView.visible && activePanel == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activePanel == workbench.view.extension.codexSecondaryViewContainer)))"
         },
         {
           "command": "combinedControls.codexHideSecondary",
           "group": "navigation@-100",
-          "when": "combinedControls.useToggle && (((view.chatgpt.sidebarView.visible && activeAuxiliary == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeAuxiliary == workbench.view.extension.codexSecondaryViewContainer)))"
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && (((view.chatgpt.sidebarView.visible && activeAuxiliary == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeAuxiliary == workbench.view.extension.codexSecondaryViewContainer)))"
         },
         {
           "command": "combinedControls.codexHidePrimary",
           "group": "navigation@-100",
-          "when": "combinedControls.useToggle && (((view.chatgpt.sidebarView.visible && activeViewlet == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeViewlet == workbench.view.extension.codexSecondaryViewContainer)))"
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && (((view.chatgpt.sidebarView.visible && activeViewlet == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeViewlet == workbench.view.extension.codexSecondaryViewContainer)))"
         },
         {
           "command": "combinedControls.codexHidePanel",
           "group": "navigation@-100",
-          "when": "combinedControls.useToggle && (((view.chatgpt.sidebarView.visible && activePanel == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activePanel == workbench.view.extension.codexSecondaryViewContainer)))"
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && (((view.chatgpt.sidebarView.visible && activePanel == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activePanel == workbench.view.extension.codexSecondaryViewContainer)))"
         }
       ],
       "commandPalette": [
@@ -202,7 +196,7 @@
           "when": "false"
         },
         {
-          "command": "workbench.action.quickOpenWithModes",
+          "command": "combinedControls.search",
           "when": "false"
         },
         {
@@ -231,7 +225,39 @@
   "extensionDependencies": [
     "openai.chatgpt"
   ],
-  "activationEvents": [
-    "onStartupFinished"
-  ]
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nhtofa/antigravity-title-bar-controls.git"
+  },
+  "homepage": "https://github.com/nhtofa/antigravity-title-bar-controls#readme",
+  "bugs": {
+    "url": "https://github.com/nhtofa/antigravity-title-bar-controls/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0C1627",
+    "theme": "dark"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "sidebar",
+    "layout",
+    "toolbar",
+    "codex",
+    "title bar"
+  ],
+  "scripts": {
+    "test": "node --test tests/controls.test.cjs",
+    "package:antigravity": "node scripts/package.cjs antigravity",
+    "package:vscode": "node scripts/package.cjs vscode"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.16"
+  }
 }
