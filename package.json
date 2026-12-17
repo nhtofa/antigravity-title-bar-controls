@@ -1,0 +1,237 @@
+{
+  "name": "combined-controls",
+  "displayName": "Antigravity Title Bar Controls",
+  "publisher": "local-tools",
+  "version": "1.2.0",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "description": "Show Codex in the secondary sidebar and title bar. Click the title icon to open or hide Codex alongside the standard Antigravity controls.",
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "configurationDefaults": {
+      "workbench.editor.editorActionsLocation": "titleBar",
+      "workbench.auxiliaryActivityBar.location": "top"
+    },
+    "commands": [
+      {
+        "command": "combinedControls.sidebarHide",
+        "title": "Hide Primary Side Bar",
+        "icon": "$(layout-sidebar-left)"
+      },
+      {
+        "command": "combinedControls.sidebarShow",
+        "title": "Show Primary Side Bar",
+        "icon": "$(layout-sidebar-left-off)"
+      },
+      {
+        "command": "combinedControls.panelHide",
+        "title": "Hide Panel",
+        "icon": "$(layout-panel)"
+      },
+      {
+        "command": "combinedControls.panelShow",
+        "title": "Show Panel",
+        "icon": "$(layout-panel-off)"
+      },
+      {
+        "command": "combinedControls.agentHide",
+        "title": "Hide Agent Panel",
+        "icon": "$(layout-sidebar-right)"
+      },
+      {
+        "command": "combinedControls.agentShow",
+        "title": "Show Agent Panel",
+        "icon": "$(layout-sidebar-right-off)"
+      },
+      {
+        "command": "workbench.action.quickOpenWithModes",
+        "title": "Quick Open",
+        "icon": "$(search)"
+      },
+      {
+        "command": "antigravity.editorModeSettings",
+        "title": "Editor-Specific Settings",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "combinedControls.codexOpen",
+        "title": "Open Codex Sidebar",
+        "icon": {
+          "light": "resources/blossom-black.svg",
+          "dark": "resources/blossom-white.svg"
+        }
+      },
+      {
+        "command": "combinedControls.codexHideSecondary",
+        "title": "Hide Codex Sidebar",
+        "icon": {
+          "light": "resources/blossom-black.svg",
+          "dark": "resources/blossom-white.svg"
+        }
+      },
+      {
+        "command": "combinedControls.codexHidePrimary",
+        "title": "Hide Codex Sidebar",
+        "icon": {
+          "light": "resources/blossom-black.svg",
+          "dark": "resources/blossom-white.svg"
+        }
+      },
+      {
+        "command": "combinedControls.codexHidePanel",
+        "title": "Hide Codex Sidebar",
+        "icon": {
+          "light": "resources/blossom-black.svg",
+          "dark": "resources/blossom-white.svg"
+        }
+      },
+      {
+        "category": "Antigravity Controls",
+        "title": "Apply Codex Layout",
+        "command": "combinedControls.apply"
+      },
+      {
+        "category": "Antigravity Controls",
+        "title": "Restore Before Uninstall",
+        "command": "combinedControls.restore"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "workbench.action.customizeLayout",
+          "group": "navigation@-106",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar"
+        },
+        {
+          "command": "combinedControls.sidebarHide",
+          "group": "navigation@-105",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && sideBarVisible"
+        },
+        {
+          "command": "combinedControls.sidebarShow",
+          "group": "navigation@-105",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && !sideBarVisible"
+        },
+        {
+          "command": "combinedControls.panelHide",
+          "group": "navigation@-104",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && panelVisible"
+        },
+        {
+          "command": "combinedControls.panelShow",
+          "group": "navigation@-104",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && !panelVisible"
+        },
+        {
+          "command": "combinedControls.agentHide",
+          "group": "navigation@-103",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && auxiliaryBarVisible"
+        },
+        {
+          "command": "combinedControls.agentShow",
+          "group": "navigation@-103",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar && !auxiliaryBarVisible"
+        },
+        {
+          "command": "workbench.action.quickOpenWithModes",
+          "group": "navigation@-102",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar"
+        },
+        {
+          "command": "antigravity.editorModeSettings",
+          "group": "navigation@-101",
+          "when": "config.workbench.editor.editorActionsLocation == titleBar"
+        },
+        {
+          "command": "combinedControls.codexOpen",
+          "group": "navigation@-100",
+          "when": "combinedControls.useToggle && (!((view.chatgpt.sidebarView.visible && activeAuxiliary == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeAuxiliary == workbench.view.extension.codexSecondaryViewContainer)) && !((view.chatgpt.sidebarView.visible && activeViewlet == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeViewlet == workbench.view.extension.codexSecondaryViewContainer)) && !((view.chatgpt.sidebarView.visible && activePanel == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activePanel == workbench.view.extension.codexSecondaryViewContainer)))"
+        },
+        {
+          "command": "combinedControls.codexHideSecondary",
+          "group": "navigation@-100",
+          "when": "combinedControls.useToggle && (((view.chatgpt.sidebarView.visible && activeAuxiliary == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeAuxiliary == workbench.view.extension.codexSecondaryViewContainer)))"
+        },
+        {
+          "command": "combinedControls.codexHidePrimary",
+          "group": "navigation@-100",
+          "when": "combinedControls.useToggle && (((view.chatgpt.sidebarView.visible && activeViewlet == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activeViewlet == workbench.view.extension.codexSecondaryViewContainer)))"
+        },
+        {
+          "command": "combinedControls.codexHidePanel",
+          "group": "navigation@-100",
+          "when": "combinedControls.useToggle && (((view.chatgpt.sidebarView.visible && activePanel == workbench.view.extension.codexViewContainer) || (view.chatgpt.sidebarSecondaryView.visible && activePanel == workbench.view.extension.codexSecondaryViewContainer)))"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "combinedControls.sidebarHide",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.sidebarShow",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.panelHide",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.panelShow",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.agentHide",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.agentShow",
+          "when": "false"
+        },
+        {
+          "command": "workbench.action.quickOpenWithModes",
+          "when": "false"
+        },
+        {
+          "command": "antigravity.editorModeSettings",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.codexOpen",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.codexHideSecondary",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.codexHidePrimary",
+          "when": "false"
+        },
+        {
+          "command": "combinedControls.codexHidePanel",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "extensionDependencies": [
+    "openai.chatgpt"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ]
+}
