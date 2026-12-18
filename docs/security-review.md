@@ -1,4 +1,7 @@
-# Security review · 1.3.0
+# Codex Title & Sidebar Controls · Security review
+
+The 1.3.1 rename retains the reviewed 1.3.0 runtime and extension IDs.
+
 
 **Scope** · Local source import `b6c3670`, release source, editor contributions, packaging scripts, locked npm graph, Git history and both unpacked VSIX installers. This is a project review with local tests, not an independent certification.
 
@@ -27,7 +30,7 @@
 | --- | --- |
 | Source and history review | Inspected the original import, file list, commit metadata and release changes. Gitleaks 8.30.1 found no matching secrets in the scanned commits or extracted installers. |
 | Dependency review | npm audit reported zero known issues after the override. Registry signature verification passed for 117 packages. The extension has zero runtime npm dependencies. |
-| Automated checks | Six tests passed, including 192 toolbar cases per editor, argument dropping, command disposal, target generation and static icon checks. |
+| Automated checks | Eight tests passed, including 192 toolbar cases per editor, argument dropping, command disposal, target generation and static icon checks. |
 | Host checks | Antigravity IDE 2.10.0 with workbench 1.107.0 and VS Code 1.106.3 activated the release payloads in isolated Windows profiles with Codex 26.1215.22330. All required command IDs were available. |
 | Archive checks | Both packages passed the payload allowlist, CRC, manifest and asset comparisons. SHA-256 checksums accompany the downloads. |
 

@@ -69,6 +69,14 @@ function host(p) {
 for (const target of ['antigravity','vscode']) {
   const p = forHost(original,target,'example');
   const c = p.contributes;
+  test(target+' preserves the extension ID and uses the same public name', () => {
+    const name = 'Codex Title & Sidebar Controls';
+    assert.equal(p.displayName, name);
+    assert.equal(p.name,target === 'antigravity' ? 'combined-controls' : 'title-bar-controls');
+    assert.equal(c.commands.find(item => item.command === 'combinedControls.layoutSettings').title,
+      name + ': Show Layout Setting');
+    assert.equal(p.repository.url, 'https://github.com/nhtofa/codex-title-sidebar-controls.git');
+  });
   test(target+' registers fixed commands and drops untrusted arguments', () => {
     const h = host(p);
     const vs = target === 'vscode';

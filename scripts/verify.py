@@ -22,7 +22,7 @@ def require(ok, detail):
 
 
 def verify(host, publisher):
-    path = root / 'dist' / f'{host}-title-bar-controls-{version}.vsix'
+    path = root / 'dist' / f'codex-title-sidebar-controls-{host}-{version}.vsix'
     with ZipFile(path) as archive:
         names = archive.namelist()
         require(len(names) == len(allowed) and set(names) == allowed, 'unexpected path or duplicate entry')
@@ -38,6 +38,10 @@ def verify(host, publisher):
             require(set(svg[0].attrib) == {'d', 'fill'} and svg[0].attrib['fill'] == name, name)
         p = json.loads(archive.read('extension/package.json'))
         require(p['version'] == version and p['publisher'] == publisher, 'identity')
+        title = 'Codex Title & Sidebar Controls'
+        manifest = ET.fromstring(archive.read('extension.vsixmanifest'))
+        require(manifest.findtext('.//{*}DisplayName') == title == p['displayName'], 'display name')
+        require('github.com/nhtofa/codex-title-sidebar-controls.git' in p['repository']['url'], 'source URL')
         name = 'combined-controls' if host == 'antigravity' else 'title-bar-controls'
         require(p['name'] == name and p['main'] == './extension.js', 'entry point')
         require(not set(p).intersection({'scripts', 'dependencies', 'devDependencies',

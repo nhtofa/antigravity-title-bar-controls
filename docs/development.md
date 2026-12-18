@@ -1,6 +1,6 @@
-# Build and test
+# Build and test Codex Title & Sidebar Controls
 
-The same JavaScript module serves two manifests. The Antigravity build keeps the existing local extension ID. The VS Code build uses a separate name and maps the gear, search and right pane to VS Code commands. Choose the package that matches your editor.
+Both builds display **Codex Title & Sidebar Controls**. The package IDs stay stable across the rename. The Antigravity build keeps the existing local extension ID. The VS Code build uses a separate name and maps the gear, search and right pane to VS Code commands. Choose the package that matches your editor.
 
 ## Requirements
 

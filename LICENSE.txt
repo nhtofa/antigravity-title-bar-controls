@@ -1,4 +1,4 @@
-Title Bar Controls
+Codex Title & Sidebar Controls
 Copyright (c) 2026 nhtofa. All rights reserved.
 
 The Codex name and OpenAI Blossom marks belong to OpenAI. The two original

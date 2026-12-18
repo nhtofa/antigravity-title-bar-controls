@@ -8,7 +8,6 @@ function forHost(base, host, publisher) {
 
   p.publisher = publisher;
   p.name = 'title-bar-controls';
-  p.displayName = 'Title Bar Controls';
   p.description = 'Open or hide the Codex sidebar with one click and keep layout, search and settings beside it in VS Code.';
   p.engines.vscode = '^1.106.0';
   delete p.contributes.configurationDefaults['workbench.auxiliaryActivityBar.location'];

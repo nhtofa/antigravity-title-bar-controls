@@ -12,8 +12,8 @@ const p = forHost(require('../package.json'), host, publisher);
 for (const key of ['devDependencies', 'scripts', 'overrides']) delete p[key];
 const vsce = require.resolve('@vscode/vsce');
 const bin = path.resolve(path.dirname(vsce), '..', 'vsce');
-const target = path.join(root, 'dist', host + '-title-bar-controls-' + p.version + '.vsix');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'title-bar-'));
+const target = path.join(root, 'dist', 'codex-title-sidebar-controls-' + host + '-' + p.version + '.vsix');
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'codex-controls-'));
 try {
   fs.mkdirSync(path.dirname(target), {recursive: true});
   fs.mkdirSync(path.join(temp, 'resources'));

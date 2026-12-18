@@ -1,8 +1,8 @@
 {
   "name": "combined-controls",
-  "displayName": "Antigravity Title Bar Controls",
+  "displayName": "Codex Title & Sidebar Controls",
   "publisher": "local-tools",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "engines": {
     "vscode": "^1.107.0"
   },
@@ -99,7 +99,7 @@
       },
       {
         "command": "combinedControls.layoutSettings",
-        "title": "Title Bar Controls: Show Layout Setting"
+        "title": "Codex Title & Sidebar Controls: Show Layout Setting"
       }
     ],
     "menus": {
@@ -227,11 +227,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/nhtofa/antigravity-title-bar-controls.git"
+    "url": "https://github.com/nhtofa/codex-title-sidebar-controls.git"
   },
-  "homepage": "https://github.com/nhtofa/antigravity-title-bar-controls#readme",
+  "homepage": "https://github.com/nhtofa/codex-title-sidebar-controls#readme",
   "bugs": {
-    "url": "https://github.com/nhtofa/antigravity-title-bar-controls/issues"
+    "url": "https://github.com/nhtofa/codex-title-sidebar-controls/issues"
   },
   "license": "SEE LICENSE IN LICENSE.txt",
   "icon": "resources/icon.png",

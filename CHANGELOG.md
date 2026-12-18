@@ -1,4 +1,9 @@
-# Release notes
+# Codex Title & Sidebar Controls
+
+## 1.3.1
+
+- Renamed the extension in both editors, the layout command, the GitHub repository and the installers.
+- Kept both extension IDs and all existing command IDs so upgrades preserve toolbar preferences.
 
 ## 1.3.0
 
@@ -10,4 +15,4 @@
 
 ## 1.2.0 · Local build
 
-Added first-run setup for the Antigravity title bar and secondary sidebar. This older build modified a profile database preference. Prefer 1.3.0 for new installations.
+Added first-run setup for the Antigravity title bar and secondary sidebar. This older build modified a profile database preference. Prefer 1.3.1 for new installations.
